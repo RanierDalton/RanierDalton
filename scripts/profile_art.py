@@ -1,4 +1,4 @@
-"""Draws the profile README images, in a light and a dark version.
+"""Draws the profile README images.
 
     python scripts/profile_art.py static     hero, link buttons and stack chips
     python scripts/profile_art.py activity   activity chart (needs GITHUB_TOKEN)
@@ -23,17 +23,15 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 ACCOUNTS = ["RanierDalton", "RanierDC"]
 
-# Same tokens as ranier.is-a.dev.
-THEMES = {
-    "light": dict(bg="#f5f2ec", border="#d9d2c5", text="#171512", muted="#5c564c", accent="#0b5cad",
-                  line="#171512", paper="#fbf9f5", shade="#d9d2c5", solid="#171512", on_solid="#f5f2ec",
-                  tile="#e9e4da", tile_line="#d0c8b9",
-                  block=("#fbf9f5", "#0b5cad", "#d9d2c5"), block_line="#171512"),
-    "dark": dict(bg="#0b0d0c", border="#222a25", text="#e8ede9", muted="#9aa59e", accent="#7ee2a8",
-                 line="#7ee2a8", paper="#111613", shade="#1b241f", solid="#7ee2a8", on_solid="#06130b",
-                 tile="#151a17", tile_line="#2a332e",
-                 block=("#cdf6de", "#7ee2a8", "#3c8a60"), block_line="#0b0d0c"),
-}
+# Taken from the neon city GIF at the end of the README. The images carry their own dark
+# background, so they look the same on GitHub's light and dark themes.
+COLORS = dict(
+    bg="#06021a", border="#3d1a78", text="#f6eeff", muted="#b3a1d6", accent="#ff4fcb",
+    line="#ff4fcb", paper="#12062f", shade="#35106b", spark="#2fdcea", button="#12062f",
+    solid="#ff4fcb", on_solid="#1a0230", tile="#0f0730", tile_line="#2a1560",
+    block_top="#ffb3ea", block_left=("#ff4fcb", "#a21caf"), block_right=("#7c2ae8", "#35106b"),
+    block_line="#06021a",
+)
 
 LINKS = [("website", "Website", True), ("linkedin", "LinkedIn", False),
          ("email", "Email", False), ("resume", "Resume", False)]
@@ -97,15 +95,15 @@ def svg(width, height, title, body, style=""):
             f'viewBox="0 0 {width:g} {height:g}" role="img"><title>{title}</title>{style}{body}</svg>\n')
 
 
-def save(name, theme, content):
-    path = ASSETS / f"{name}-{theme}.svg"
+def save(name, content):
+    path = ASSETS / f"{name}.svg"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
 
 
 # ---------- Static images ----------
 
-def hero(theme, t, f):
+def hero(t, f):
     def cube(s):
         return (f'<g transform="scale({s})"><path fill="{t["paper"]}" d="M0-24 22-12 0 0-22-12Z"/>'
                 f'<path fill="{t["shade"]}" d="M-22-12v22L0 22V0Z"/>'
@@ -115,7 +113,7 @@ def hero(theme, t, f):
                f'<path fill="{t["accent"]}" d="M0-22v22l19-11Z"/><path fill="none" d="M-19-11 0 0v22"/></g>')
     card = (f'<g transform="scale(2.1)"><rect fill="{t["paper"]}" x="-34" y="-17" width="68" height="34" rx="7"/>'
             f'<circle fill="{t["accent"]}" cx="-18" r="6"/><path fill="none" d="M-4-5h28M-4 6h18"/></g>')
-    crystal = f'<path transform="scale(1.5)" fill="{t["accent"]}" d="M0-20 16 0 0 20-16 0Z"/>'
+    crystal = f'<path transform="scale(1.5)" fill="{t["spark"]}" stroke="{t["spark"]}" d="M0-20 16 0 0 20-16 0Z"/>'
     objects = [(150, 120, 0, cube(2.4)), (400, 110, -2.2, hexagon), (300, 330, -4.1, card),
                (455, 340, -1.3, crystal), (105, 360, -3.3, cube(1.2))]
     wires = ("M205 112C270 80 320 85 360 105M150 180C150 260 200 320 228 330"
@@ -131,12 +129,9 @@ def hero(theme, t, f):
                      for x, y, d, o in objects) + "</g></g>")
 
     out, x = [], 36
-    if theme == "dark":
-        path, x = f["mono"].draw("ranier@s4h:~$ whoami", x, 58, 15, t["accent"])
-        out.append(path + f'<rect class="caret" x="{x + 3:.1f}" y="44" width="8" height="18" fill="{t["accent"]}"/>')
-        out.append(f["mono"].draw("SAP Technical Consultant, São Paulo", x + 22, 58, 15, t["muted"])[0])
-    else:
-        out.append(f["mono"].draw("SAP Technical Consultant, São Paulo", x, 58, 15, t["muted"])[0])
+    path, x = f["mono"].draw("ranier@s4h:~$ whoami", x, 58, 15, t["accent"])
+    out.append(path + f'<rect class="caret" x="{x + 3:.1f}" y="44" width="8" height="18" fill="{t["spark"]}"/>')
+    out.append(f["mono"].draw("SAP Technical Consultant, São Paulo", x + 22, 58, 15, t["muted"])[0])
     d, i, tr = f["display"], f["italic"], -0.018
     out.append(d.draw("Ranier Dalton.", 36, 112, 42, t["muted"], tr)[0])
     out.append(d.draw("Systems, integrations", 36, 160, 42, t["text"], tr)[0])
@@ -161,7 +156,7 @@ def button(name, label, filled, t, f):
     ink = t["on_solid"] if filled else t["text"]
     text, end = f["bold"].draw(label, 50, 28, 16, ink)
     width = math.ceil(end) + 24
-    fill, stroke = (t["solid"], t["solid"]) if filled else ("none", t["muted"])
+    fill, stroke = (t["solid"], t["solid"]) if filled else (t["button"], t["accent"])
     body = (f'<rect x=".75" y=".75" width="{width - 1.5}" height="42.5" rx="21.25" fill="{fill}" '
             f'stroke="{stroke}" stroke-width="1.5"/>'
             f'<g transform="translate(22 12.5) scale(.79)" fill="none" stroke="{ink}" stroke-width="2.2" '
@@ -182,12 +177,11 @@ def chip(label, icon, t, f):
 
 
 def build_static(f):
-    for theme, t in THEMES.items():
-        save("hero", theme, hero(theme, t, f))
-        for name, label, filled in LINKS:
-            save(f"links/{name}", theme, button(name, label, filled, t, f))
-        for name, label, icon in CHIPS:
-            save(f"stack/{name}", theme, chip(label, icon, t, f))
+    save("hero", hero(COLORS, f))
+    for name, label, filled in LINKS:
+        save(f"links/{name}", button(name, label, filled, COLORS, f))
+    for name, label, icon in CHIPS:
+        save(f"stack/{name}", chip(label, icon, COLORS, f))
 
 
 # ---------- Activity chart ----------
@@ -252,15 +246,18 @@ def activity(data, t, f):
             left = f"M{x + b[0]:.1f} {y + b[1] - h:.1f}l{a[0]:.1f} {a[1]:.1f}v{h:.1f}l{-a[0]:.1f} {-a[1]:.1f}z"
             right = (f"M{x + a[0]:.1f} {y + a[1] - h:.1f}l{b[0]:.1f} {b[1]:.1f}v{h:.1f}"
                      f"l{-b[0]:.1f} {-b[1]:.1f}z")
-            out.append((w + d, f'<g stroke="{t["block_line"]}"><path d="{top}" fill="{t["block"][0]}"/>'
-                               f'<path d="{left}" fill="{t["block"][1]}"/>'
-                               f'<path d="{right}" fill="{t["block"][2]}"/></g>'))
+            out.append((w + d, f'<g stroke="{t["block_line"]}"><path d="{top}" fill="{t["block_top"]}"/>'
+                               f'<path d="{left}" fill="url(#left)"/>'
+                               f'<path d="{right}" fill="url(#right)"/></g>'))
         if when.day == 1 and w < 52:
             mx, my = origin[0] + w * week[0] + 7 * day[0], origin[1] + w * week[1] + 7 * day[1]
             months.append(f["medium"].draw(when.strftime("%b"), mx - 6, my + 18, 13, t["muted"])[0])
     blocks = "".join(shape for _, shape in sorted(out, key=lambda item: item[0]))
 
-    panel = f'<rect x=".5" y=".5" width="839" height="387" rx="14" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+    defs = "".join(f'<linearGradient id="{side}" x2="0" y2="1"><stop stop-color="{top}"/>'
+                   f'<stop offset="1" stop-color="{bottom}"/></linearGradient>'
+                   for side, (top, bottom) in (("left", t["block_left"]), ("right", t["block_right"])))
+    panel = f'<defs>{defs}</defs><rect x=".5" y=".5" width="839" height="387" rx="14" fill="{t["bg"]}" stroke="{t["border"]}"/>'
     text = [f["display"].draw(f'{data["contributions"]:,}', 36, 304, 60, t["text"], -0.02)[0],
             f["medium"].draw("contributions in the last year", 38, 334, 17, t["muted"])[0],
             f["medium"].draw(f'and {data["pull_requests"]:,} pull requests so far', 38, 357, 17, t["muted"])[0]]
@@ -286,8 +283,7 @@ def build_activity(f):
         token = os.environ.get("GITHUB_TOKEN") or sys.exit("Set GITHUB_TOKEN to read the activity.")
         users = [fetch(login, token) for login in ACCOUNTS]
     data = combine(users)
-    for theme, t in THEMES.items():
-        save("activity", theme, activity(data, t, f))
+    save("activity", activity(data, COLORS, f))
 
 
 if __name__ == "__main__":
