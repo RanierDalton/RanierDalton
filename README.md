@@ -1,75 +1,77 @@
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=0077B5&center=true&vCenter=true&width=600&lines=Ranier+Dalton;SAP+Consultant+%7C+R%26D+Innovation;Full+Stack+Developer" alt="Ranier Dalton Banner" />
+<!--
+  Os dois perfis (RanierDalton e RanierDC) usam este mesmo arquivo.
+  As imagens ficam em RanierDalton/RanierDalton, na pasta assets/, e são geradas por scripts/profile_art.py.
+-->
 
-  <p align="center">
-    <a href="https://www.linkedin.com/in/ranierdalton" target="_blank"><img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-    <a href="mailto:ranierd.couto@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-  </p>
-</div>
-
----
-
-### About Me
-I am a developer focused on the **SAP ecosystem**, working both as a consultant for project delivery and in the **Research & Development (R&D) / Innovation** department, where I build internal tools and products to optimize enterprise processes.
-
-- 💼 Professional: **SAP BTP, Fiori & ABAP RAP Framework.**
-- 💡 Focus: **Innovation, Software Architecture, and Cloud.**
-- 🐧 OS: **Fedora** User.
-- 🎹 Hobbies: **Music Production (FL Studio)**, **Stardew Valley**, and **Counter-Strike**.
-
----
-
-### Tech Stack
-
-#### 💼 Enterprise (SAP Ecosystem)
-<p>
-  <img src="https://img.shields.io/badge/SAP_BTP-0FAAFF?style=flat-square&logo=sap&logoColor=white" />
-  <img src="https://img.shields.io/badge/Fiori-0A6ED1?style=flat-square&logo=sap&logoColor=white" />
-  <img src="https://img.shields.io/badge/ABAP_RAP-orange?style=flat-square" />
-  <img src="https://img.shields.io/badge/UI5-0A6ED1?style=flat-square" />
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/hero-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/hero-light.svg" alt="Ranier Dalton. Systems, integrations and AI agents that solve real business processes." width="100%"></picture>
 </p>
 
-#### ⌨️ Languages & Frameworks
-<p>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white" />
+<p align="center">
+  <a href="https://ranier.is-a.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/links/website-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/links/website-light.svg" alt="Website" height="44"></picture></a>
+  <a href="https://www.linkedin.com/in/ranierdalton"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/links/linkedin-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/links/linkedin-light.svg" alt="LinkedIn" height="44"></picture></a>
+  <a href="mailto:ranierd.couto@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/links/email-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/links/email-light.svg" alt="Email" height="44"></picture></a>
+  <a href="https://ranier.is-a.dev/Ranier-Dalton-do-Couto-Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/links/resume-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/links/resume-light.svg" alt="Resume (PDF)" height="44"></picture></a>
 </p>
 
-#### ⚙️ Infra, DB & Creative
+### About me
+
+I am an SAP technical consultant. I split my time between client projects and **Research & Development (R&D)**, where I build internal tools and AI agents that improve enterprise processes.
+
+- **Work:** SAP BTP, Fiori and the ABAP RAP framework
+- **Focus:** innovation, software architecture and cloud
+- **Languages:** Portuguese (native) and English (C1)
+- **Away from work:** making music in FL Studio, Stardew Valley, Counter-Strike, and Fedora as my OS
+
+### Stack
+
+**SAP**
+
 <p>
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/FL_Studio-FF4E00?style=flat-square&logo=flstudio&logoColor=white" />
-  <img src="https://img.shields.io/badge/Unity-FFFFFF?style=flat-square&logo=unity&logoColor=black" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/abap-cloud-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/abap-cloud-light.svg" alt="ABAP Cloud" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/rap-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/rap-light.svg" alt="RAP" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/cds-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/cds-light.svg" alt="CDS Views" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/cap-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/cap-light.svg" alt="SAP CAP" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/fiori-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/fiori-light.svg" alt="Fiori / UI5" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/btp-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/btp-light.svg" alt="SAP BTP" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/integration-suite-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/integration-suite-light.svg" alt="Integration Suite" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/joule-studio-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/joule-studio-light.svg" alt="Joule Studio" height="34"></picture>
 </p>
 
----
+**AI and back end**
 
-### 🌐 Languages Spoken
-- **Portuguese:** Native
-- **English:** Professional Working Proficiency
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/python-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/python-light.svg" alt="Python" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/fastapi-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/fastapi-light.svg" alt="FastAPI" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/langgraph-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/langgraph-light.svg" alt="LangGraph" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/mcp-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/mcp-light.svg" alt="MCP" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/java-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/java-light.svg" alt="Java" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/spring-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/spring-light.svg" alt="Spring Boot" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/django-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/django-light.svg" alt="Django" height="34"></picture>
+</p>
 
----
+**Web, data and creative**
 
-### GitHub Stats
-<div align="center">
-  <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api?username=RanierDalton&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true" />
-  <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=RanierDalton&layout=compact&theme=tokyonight&langs_count=8" />
-</div>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/typescript-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/typescript-light.svg" alt="TypeScript" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/javascript-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/javascript-light.svg" alt="JavaScript" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/postgresql-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/postgresql-light.svg" alt="PostgreSQL" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/mysql-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/mysql-light.svg" alt="MySQL" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/docker-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/docker-light.svg" alt="Docker" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/unity-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/unity-light.svg" alt="Unity" height="34"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/fl-studio-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/fl-studio-light.svg" alt="FL Studio" height="34"></picture>
+</p>
 
-<div align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=RanierDalton&theme=tokyo-night&area=true" />
-</div>
+### Activity
 
----
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/activity-dark.svg"><img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/activity-light.svg" alt="My GitHub contributions over the last year, one block per day, added up across RanierDalton and RanierDC" width="100%"></picture>
+</p>
 
-<div align="center">
-  <p><i>"Truth can only be found in one place: the code."</i> — <b>Uncle Bob</b></p>
-  <img src="https://github.com/RanierDC/RanierDC/blob/main/pixel-jeff-on-behance.gif" width="150px" />
-</div>
+<p align="center">
+  <i>"Truth can only be found in one place: the code."</i><br>Uncle Bob
+</p>
+
+<p align="center">
+  <img src="https://github.com/RanierDC/RanierDC/blob/main/pixel-jeff-on-behance.gif" width="150" alt="Pixel art of a neon city at night">
+</p>
