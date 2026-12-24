@@ -1,6 +1,6 @@
 """Draws the profile README images.
 
-    python scripts/profile_art.py static     hero, link buttons and stack chips
+    python scripts/profile_art.py static     link buttons and stack chips
     python scripts/profile_art.py activity   activity chart (needs GITHUB_TOKEN)
 
 Text is converted to outlines, because a README image cannot load web fonts.
@@ -23,11 +23,11 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 ACCOUNTS = ["RanierDalton", "RanierDC"]
 
-# Taken from the neon city GIF at the end of the README. The images carry their own dark
+# Taken from the neon city in assets/header.gif. The images carry their own dark
 # background, so they look the same on GitHub's light and dark themes.
 COLORS = dict(
     bg="#06021a", border="#3d1a78", text="#f6eeff", muted="#b3a1d6", accent="#ff4fcb",
-    line="#ff4fcb", paper="#12062f", shade="#35106b", spark="#2fdcea", button="#12062f",
+    button="#12062f",
     solid="#ff4fcb", on_solid="#1a0230", tile="#0f0730", tile_line="#2a1560",
     block_top="#ffb3ea", block_left=("#ff4fcb", "#a21caf"), block_right=("#7c2ae8", "#35106b"),
     block_line="#06021a",
@@ -83,16 +83,14 @@ class Font:
 
 def load_fonts():
     return dict(
-        display=Font("fraunces-latin-400-normal"), italic=Font("fraunces-latin-400-italic"),
+        display=Font("fraunces-latin-400-normal"),
         medium=Font("plus-jakarta-sans-latin-500-normal"), bold=Font("plus-jakarta-sans-latin-600-normal"),
-        mono=Font("jetbrains-mono-latin-400-normal"),
     )
 
 
-def svg(width, height, title, body, style=""):
-    style = f"<style>{style}</style>" if style else ""
+def svg(width, height, title, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:g}" height="{height:g}" '
-            f'viewBox="0 0 {width:g} {height:g}" role="img"><title>{title}</title>{style}{body}</svg>\n')
+            f'viewBox="0 0 {width:g} {height:g}" role="img"><title>{title}</title>{body}</svg>\n')
 
 
 def save(name, content):
@@ -102,55 +100,6 @@ def save(name, content):
 
 
 # ---------- Static images ----------
-
-def hero(t, f):
-    def cube(s):
-        return (f'<g transform="scale({s})"><path fill="{t["paper"]}" d="M0-24 22-12 0 0-22-12Z"/>'
-                f'<path fill="{t["shade"]}" d="M-22-12v22L0 22V0Z"/>'
-                f'<path fill="{t["accent"]}" d="M22-12v22L0 22V0Z"/></g>')
-
-    hexagon = (f'<g transform="scale(1.9)"><path fill="{t["paper"]}" d="M0-22 19-11v22L0 22-19 11v-22Z"/>'
-               f'<path fill="{t["accent"]}" d="M0-22v22l19-11Z"/><path fill="none" d="M-19-11 0 0v22"/></g>')
-    card = (f'<g transform="scale(2.1)"><rect fill="{t["paper"]}" x="-34" y="-17" width="68" height="34" rx="7"/>'
-            f'<circle fill="{t["accent"]}" cx="-18" r="6"/><path fill="none" d="M-4-5h28M-4 6h18"/></g>')
-    crystal = f'<path transform="scale(1.5)" fill="{t["spark"]}" stroke="{t["spark"]}" d="M0-20 16 0 0 20-16 0Z"/>'
-    objects = [(150, 120, 0, cube(2.4)), (400, 110, -2.2, hexagon), (300, 330, -4.1, card),
-               (455, 340, -1.3, crystal), (105, 360, -3.3, cube(1.2))]
-    wires = ("M205 112C270 80 320 85 360 105M150 180C150 260 200 320 228 330"
-             "M400 160C420 230 440 280 452 312M372 330C400 340 420 340 432 340")
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="{1.9 * k:.2f}"/>'
-                   for x in range(50, 520, 20) for y in range(20, 470, 20)
-                   if (k := 1 - math.hypot((x - 285) / 260, (y - 235) / 235)) > 0.08)
-    art = (f'<g transform="translate(508 16) scale(.62)"><g fill="{t["muted"]}" opacity=".45">{dots}</g>'
-           f'<path class="wire" fill="none" stroke="{t["accent"]}" stroke-width="2.4" stroke-dasharray="3 7" '
-           f'stroke-linecap="round" d="{wires}"/>'
-           f'<g stroke="{t["line"]}" stroke-width="2" stroke-linejoin="round">'
-           + "".join(f'<g transform="translate({x} {y})"><g class="float" style="animation-delay:{d}s">{o}</g></g>'
-                     for x, y, d, o in objects) + "</g></g>")
-
-    out, x = [], 36
-    path, x = f["mono"].draw("ranier@s4h:~$ whoami", x, 58, 15, t["accent"])
-    out.append(path + f'<rect class="caret" x="{x + 3:.1f}" y="44" width="8" height="18" fill="{t["spark"]}"/>')
-    out.append(f["mono"].draw("SAP Technical Consultant, São Paulo", x + 22, 58, 15, t["muted"])[0])
-    d, i, tr = f["display"], f["italic"], -0.018
-    out.append(d.draw("Ranier Dalton.", 36, 112, 42, t["muted"], tr)[0])
-    out.append(d.draw("Systems, integrations", 36, 160, 42, t["text"], tr)[0])
-    path, x = d.draw("and ", 36, 208, 42, t["text"], tr)
-    out.append(path)
-    path, x = i.draw("AI agents", x, 208, 42, t["accent"], tr)
-    out.append(path)
-    out.append(d.draw(" that solve", x, 208, 42, t["text"], tr)[0])
-    out.append(d.draw("real business processes.", 36, 256, 42, t["text"], tr)[0])
-
-    style = ("@media (prefers-reduced-motion:no-preference){"
-             ".float{animation:f 7s ease-in-out infinite}.wire{animation:w 3s linear infinite}"
-             ".caret{animation:c 1.1s steps(1) infinite}}"
-             "@keyframes f{50%{transform:translateY(-9px)}}@keyframes w{to{stroke-dashoffset:-20}}"
-             "@keyframes c{50%{opacity:0}}")
-    panel = f'<rect x=".5" y=".5" width="839" height="299" rx="14" fill="{t["bg"]}" stroke="{t["border"]}"/>'
-    title = "Ranier Dalton. Systems, integrations and AI agents that solve real business processes."
-    return svg(840, 300, title, panel + art + "".join(out), style)
-
 
 def button(name, label, filled, t, f):
     ink = t["on_solid"] if filled else t["text"]
@@ -177,7 +126,6 @@ def chip(label, icon, t, f):
 
 
 def build_static(f):
-    save("hero", hero(COLORS, f))
     for name, label, filled in LINKS:
         save(f"links/{name}", button(name, label, filled, COLORS, f))
     for name, label, icon in CHIPS:

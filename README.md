@@ -1,10 +1,11 @@
 <!--
   Os dois perfis (RanierDalton e RanierDC) usam este mesmo arquivo.
-  As imagens ficam em RanierDalton/RanierDalton, na pasta assets/, e são geradas por scripts/profile_art.py.
+  As imagens ficam em RanierDalton/RanierDalton, na pasta assets/, e são geradas por scripts/profile_art.py
+  (menos o header.gif, montado a partir do GIF do Pixel Jeff).
 -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/hero.svg" alt="Ranier Dalton. Systems, integrations and AI agents that solve real business processes." width="100%">
+  <img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/header.gif" alt="Ranier Dalton, SAP Technical Consultant, São Paulo. Animated pixel art of a neon city, by Pixel Jeff." width="100%">
 </p>
 
 <p align="center">
@@ -70,8 +71,4 @@ I am an SAP technical consultant. I split my time between client projects and **
 
 <p align="center">
   <i>"Truth can only be found in one place: the code."</i><br>Uncle Bob
-</p>
-
-<p align="center">
-  <img src="https://github.com/RanierDC/RanierDC/blob/main/pixel-jeff-on-behance.gif" width="150" alt="Pixel art of a neon city at night">
 </p>
