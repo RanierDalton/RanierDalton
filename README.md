@@ -63,12 +63,6 @@ I am an SAP technical consultant. I split my time between client projects and **
   <img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/stack/fl-studio.svg" alt="FL Studio" height="34">
 </p>
 
-### Activity
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/RanierDalton/RanierDalton/main/assets/activity.svg" alt="My GitHub contributions over the last year, one block per day, added up across RanierDalton and RanierDC" width="100%">
-</p>
-
 <p align="center">
   <i>"Truth can only be found in one place: the code."</i><br>Uncle Bob
 </p>
